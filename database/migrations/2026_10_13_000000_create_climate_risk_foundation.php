@@ -1,0 +1,18 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void {
+        Schema::create('users', function (Blueprint $table) { $table->id(); $table->string('name'); $table->string('email')->unique(); $table->timestamp('email_verified_at')->nullable(); $table->string('password'); $table->enum('role',['admin','user'])->default('user')->index(); $table->rememberToken(); $table->timestamps(); });
+        Schema::create('password_reset_tokens', function (Blueprint $table) { $table->string('email')->primary(); $table->string('token'); $table->timestamp('created_at')->nullable(); });
+        Schema::create('sessions', function (Blueprint $table) { $table->string('id')->primary(); $table->foreignId('user_id')->nullable()->index(); $table->string('ip_address',45)->nullable(); $table->text('user_agent')->nullable(); $table->longText('payload'); $table->integer('last_activity')->index(); });
+        Schema::create('countries', function (Blueprint $table) { $table->id(); $table->string('name'); $table->char('iso_code',3)->unique(); $table->enum('continent',['Europe','Asia'])->index(); $table->decimal('latitude',9,6)->nullable(); $table->decimal('longitude',9,6)->nullable(); $table->enum('data_status',['available','processing','unavailable'])->default('unavailable'); $table->timestamps(); });
+        Schema::create('regions', function (Blueprint $table) { $table->id(); $table->foreignId('country_id')->constrained()->cascadeOnDelete(); $table->string('name'); $table->string('admin_code')->nullable()->index(); $table->decimal('latitude',9,6)->nullable(); $table->decimal('longitude',9,6)->nullable(); $table->string('boundary_reference')->nullable(); $table->enum('data_status',['available','processing','unavailable'])->default('unavailable'); $table->timestamps(); $table->unique(['country_id','name']); });
+        Schema::create('datasets', function (Blueprint $table) { $table->id(); $table->string('name'); $table->string('source'); $table->string('license')->nullable(); $table->string('version')->nullable(); $table->json('variables')->nullable(); $table->string('units')->nullable(); $table->string('spatial_resolution')->nullable(); $table->string('temporal_resolution')->nullable(); $table->timestamp('retrieved_at')->nullable(); $table->date('coverage_start')->nullable(); $table->date('coverage_end')->nullable(); $table->string('file_reference')->nullable(); $table->text('preprocessing_notes')->nullable(); $table->string('missing_value_policy')->nullable(); $table->enum('status',['registered','processing','ready','failed'])->default('registered')->index(); $table->timestamps(); });
+        Schema::create('model_versions', function (Blueprint $table) { $table->id(); $table->string('name'); $table->string('algorithm'); $table->string('version')->unique(); $table->text('target_definition'); $table->unsignedSmallInteger('prediction_horizon_days'); $table->json('metrics')->nullable(); $table->string('artifact_reference')->nullable(); $table->string('training_dataset_reference')->nullable(); $table->timestamp('trained_at')->nullable(); $table->enum('status',['training_required','training','validated','retired','failed'])->default('training_required')->index(); $table->text('limitations')->nullable(); $table->timestamps(); });
+    }
+    public function down(): void { Schema::dropIfExists('model_versions'); Schema::dropIfExists('datasets'); Schema::dropIfExists('regions'); Schema::dropIfExists('countries'); Schema::dropIfExists('sessions'); Schema::dropIfExists('password_reset_tokens'); Schema::dropIfExists('users'); }
+};

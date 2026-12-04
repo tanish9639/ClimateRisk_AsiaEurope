@@ -1,0 +1,6 @@
+<?php $__env->startSection('content'); ?>
+<div class="auth-copy"><span class="kicker">WELCOME BACK</span><h1>Sign in to your workspace</h1><p>Use the seeded administrator account or your registered account.</p></div>
+<form class="auth-form" method="post" action="<?php echo e(route('login')); ?>"><?php echo csrf_field(); ?><label>Email<input type="email" name="email" value="<?php echo e(old('email', 'admin@climaterisk.local')); ?>" autocomplete="email" required autofocus></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><div class="form-row"><label class="check"><input type="checkbox" name="remember"> Remember me</label><a href="<?php echo e(route('password.request')); ?>">Forgot password?</a></div><button class="btn primary" type="submit">Sign in <span>→</span></button></form><p class="auth-switch">New to ClimateRisk? <a href="<?php echo e(route('register')); ?>">Create an account</a></p>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.auth', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /Users/tanishkumar/Desktop/ClimateRisk-Global/backend/resources/views/auth/login.blade.php ENDPATH**/ ?>

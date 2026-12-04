@@ -1,0 +1,6 @@
+<?php $__env->startSection('content'); ?>
+<div class="auth-copy"><span class="kicker">CREATE ACCOUNT</span><h1>Start a research workspace</h1><p>Standard users can explore published data and export their analysis.</p></div>
+<form class="auth-form" method="post" action="<?php echo e(route('register')); ?>"><?php echo csrf_field(); ?><label>Your name<input name="name" value="<?php echo e(old('name')); ?>" autocomplete="name" required></label><label>Email<input type="email" name="email" value="<?php echo e(old('email')); ?>" autocomplete="email" required></label><label>Password <small>At least 12 characters</small><input type="password" name="password" autocomplete="new-password" required></label><label>Confirm password<input type="password" name="password_confirmation" autocomplete="new-password" required></label><button class="btn primary" type="submit">Create account <span>→</span></button></form><p class="auth-switch">Already have an account? <a href="<?php echo e(route('login')); ?>">Sign in</a></p>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.auth', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /Users/tanishkumar/Desktop/ClimateRisk-Global/backend/resources/views/auth/register.blade.php ENDPATH**/ ?>

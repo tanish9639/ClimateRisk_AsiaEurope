@@ -1,0 +1,6 @@
+<?php $__env->startSection('content'); ?>
+<div class="auth-copy"><span class="kicker">PASSWORD RESET</span><h1>Choose a new password</h1><p>Use a long, unique password for your ClimateRisk account.</p></div>
+<form class="auth-form" method="post" action="<?php echo e(route('password.update')); ?>"><?php echo csrf_field(); ?><input type="hidden" name="token" value="<?php echo e($token); ?>"><label>Email<input type="email" name="email" value="<?php echo e(old('email', $email)); ?>" autocomplete="email" required autofocus></label><label>New password <small>At least 12 characters</small><input type="password" name="password" autocomplete="new-password" required></label><label>Confirm new password<input type="password" name="password_confirmation" autocomplete="new-password" required></label><button class="btn primary" type="submit">Update password <span>→</span></button></form>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.auth', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /Users/tanishkumar/Desktop/ClimateRisk-Global/backend/resources/views/auth/reset.blade.php ENDPATH**/ ?>

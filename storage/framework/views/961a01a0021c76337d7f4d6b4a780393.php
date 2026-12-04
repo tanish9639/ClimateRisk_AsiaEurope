@@ -1,0 +1,5 @@
+<?php $__env->startSection('content'); ?>
+<div class="auth-copy"><span class="kicker">PASSWORD RESET</span><h1>Recover your account</h1><p>We will send a reset link if the address belongs to an account.</p></div><form class="auth-form" method="post" action="<?php echo e(route('password.email')); ?>"><?php echo csrf_field(); ?><label>Email<input type="email" name="email" autocomplete="email" required autofocus></label><button class="btn primary" type="submit">Send reset link <span>→</span></button></form><p class="auth-switch"><a href="<?php echo e(route('login')); ?>">← Back to sign in</a></p>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.auth', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /Users/tanishkumar/Desktop/ClimateRisk-Global/backend/resources/views/auth/forgot.blade.php ENDPATH**/ ?>

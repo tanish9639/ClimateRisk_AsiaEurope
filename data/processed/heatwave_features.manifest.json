@@ -1,0 +1,116 @@
+{
+  "source_file": "data/raw/All_8_Locations_Weather_Data.xlsx",
+  "source_sha256": "154148b87815634b22b1eeeed752b9334179b62d8985c57815381c58afad5476",
+  "source": "User-supplied workbook; Open-Meteo hourly 2025 temperature data as documented in the supplied analysis.",
+  "variables": [
+    "temperature_2m_c"
+  ],
+  "units": "degrees C",
+  "temporal_resolution": "Hourly aggregated to daily",
+  "coverage": [
+    "2025-01-01",
+    "2025-12-31"
+  ],
+  "cities": [
+    {
+      "city": "Beijing",
+      "country_name": "China",
+      "continent": "Asia",
+      "iso_code": "CHN",
+      "latitude": 39.89455,
+      "longitude": 116.35983
+    },
+    {
+      "city": "Budapest",
+      "country_name": "Hungary",
+      "continent": "Europe",
+      "iso_code": "HUN",
+      "latitude": 47.486816,
+      "longitude": 19.06404
+    },
+    {
+      "city": "Delhi",
+      "country_name": "India",
+      "continent": "Asia",
+      "iso_code": "IND",
+      "latitude": 28.646748,
+      "longitude": 77.2748
+    },
+    {
+      "city": "Riyadh",
+      "country_name": "Saudi Arabia",
+      "continent": "Asia",
+      "iso_code": "SAU",
+      "latitude": 24.710016,
+      "longitude": 46.688103
+    },
+    {
+      "city": "Rome",
+      "country_name": "Italy",
+      "continent": "Europe",
+      "iso_code": "ITA",
+      "latitude": 41.862915,
+      "longitude": 12.539912
+    },
+    {
+      "city": "Stuttgart",
+      "country_name": "Germany",
+      "continent": "Europe",
+      "iso_code": "DEU",
+      "latitude": 48.681896,
+      "longitude": 9.121621
+    },
+    {
+      "city": "Tokyo",
+      "country_name": "Japan",
+      "continent": "Asia",
+      "iso_code": "JPN",
+      "latitude": 35.676624,
+      "longitude": 139.69112
+    },
+    {
+      "city": "Warsaw",
+      "country_name": "Poland",
+      "continent": "Europe",
+      "iso_code": "POL",
+      "latitude": 52.26713,
+      "longitude": 20.961182
+    }
+  ],
+  "feature_columns": [
+    "temp_max_c",
+    "temp_min_c",
+    "temp_mean_c",
+    "temp_range_c",
+    "rolling_3d_temp_max",
+    "rolling_7d_temp_max",
+    "temp_max_change_c",
+    "sin_day_of_year",
+    "cos_day_of_year",
+    "latitude"
+  ],
+  "target_definition": "Next-day daily maximum temperature of at least 30 degC. This is a temperature-only heatwave-risk proxy for the supplied 2025 pilot data, not a climatological heatwave definition.",
+  "feature_rows": 2920,
+  "observation_rows": 2920,
+  "missing_values": {
+    "city": 0,
+    "country_name": 0,
+    "continent": 0,
+    "iso_code": 0,
+    "latitude": 0,
+    "longitude": 0,
+    "observed_on": 0,
+    "target_date": 0,
+    "temp_max_c": 0,
+    "temp_min_c": 0,
+    "temp_mean_c": 0,
+    "temp_range_c": 0,
+    "rolling_3d_temp_max": 16,
+    "rolling_7d_temp_max": 48,
+    "temp_max_change_c": 8,
+    "sin_day_of_year": 0,
+    "cos_day_of_year": 0,
+    "heatwave_event": 8
+  },
+  "missing_value_policy": "No values are imputed; incomplete feature rows are excluded from training."
+}

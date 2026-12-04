@@ -1,0 +1,88 @@
+{
+  "source": "Open-Meteo Historical Weather API, ERA5-Land reanalysis",
+  "source_url": "https://archive-api.open-meteo.com/v1/archive",
+  "source_license": "CC BY 4.0; attribute Open-Meteo and the underlying ERA5-Land/ECMWF data",
+  "retrieved_at": "2026-11-26T13:02:52.859164+00:00",
+  "coverage": [
+    "2000-01-01",
+    "2025-12-31"
+  ],
+  "variables": [
+    "temperature_2m_max",
+    "temperature_2m_min",
+    "temperature_2m_mean"
+  ],
+  "units": "degrees Celsius",
+  "temporal_resolution": "Daily, local calendar date at each city grid point",
+  "spatial_resolution": "ERA5-Land approximately 0.1 degrees (about 11 km)",
+  "quality_note": "ERA5-Land is a reanalysis estimate combining observations and numerical weather modelling; imported values are flagged estimated, not station-verified.",
+  "cities": [
+    {
+      "city": "Beijing",
+      "timezone": "Asia/Shanghai",
+      "latitude": 39.90001,
+      "longitude": 116.399994,
+      "elevation": 51.0,
+      "daily_rows": 9497
+    },
+    {
+      "city": "Stuttgart",
+      "timezone": "Europe/Berlin",
+      "latitude": 48.699997,
+      "longitude": 9.100006,
+      "elevation": 422.0,
+      "daily_rows": 9497
+    },
+    {
+      "city": "Budapest",
+      "timezone": "Europe/Budapest",
+      "latitude": 47.5,
+      "longitude": 19.100006,
+      "elevation": 118.0,
+      "daily_rows": 9497
+    },
+    {
+      "city": "Delhi",
+      "timezone": "Asia/Kolkata",
+      "latitude": 28.599998,
+      "longitude": 77.30002,
+      "elevation": 207.0,
+      "daily_rows": 9497
+    },
+    {
+      "city": "Rome",
+      "timezone": "Europe/Rome",
+      "latitude": 41.90001,
+      "longitude": 12.5,
+      "elevation": 44.0,
+      "daily_rows": 9497
+    },
+    {
+      "city": "Tokyo",
+      "timezone": "Asia/Tokyo",
+      "latitude": 35.700005,
+      "longitude": 139.70001,
+      "elevation": 37.0,
+      "daily_rows": 9497
+    },
+    {
+      "city": "Warsaw",
+      "timezone": "Europe/Warsaw",
+      "latitude": 52.300003,
+      "longitude": 21.0,
+      "elevation": 99.0,
+      "daily_rows": 9497
+    },
+    {
+      "city": "Riyadh",
+      "timezone": "Asia/Riyadh",
+      "latitude": 24.700005,
+      "longitude": 46.699997,
+      "elevation": 616.0,
+      "daily_rows": 9497
+    }
+  ],
+  "row_count": 75976,
+  "source_sha256": "4cfb89abfcbdfaf1e7aa8467b8d7419fbee7dbe4882dcd2e4229dba03991f1f7",
+  "missing_value_policy": "Rows with any missing daily temperature are omitted; no temperature values are imputed."
+}

@@ -1,0 +1,6 @@
+,R2,R2,MAE,MAE,RMSE,RMSE
+,mean,std,mean,std,mean,std
+model,,,,,,
+LinearRegression,0.86,0.024,2.02,0.174,2.662,0.226
+Persistence,0.837,0.031,2.137,0.175,2.867,0.235
+RandomForest,0.845,0.024,2.141,0.25,2.81,0.281

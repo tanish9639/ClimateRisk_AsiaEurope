@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "classifier": {
+      "threshold": 30.0,
+      "accuracy_at_0_5": 0.9218,
+      "average_precision": 0.9206,
+      "roc_auc": 0.9736,
+      "brier_score": 0.056,
+      "hot_day_rate": 0.2318
+    },
+    "maximum_temperature_regression": {
+      "mae_c": 2.691,
+      "rmse_c": 3.46,
+      "observed_mean_c": 21.104
+    },
+    "validation_period": [
+      "2021-01-01",
+      "2025-12-31"
+    ],
+    "training_period": [
+      "2000-01-01",
+      "2020-12-31"
+    ],
+    "training_rows": 61368,
+    "validation_rows": 14608,
+    "feature_count": 72
+  },
+  "target_definition": "Daily probability that the local-calendar-date maximum temperature reaches 30\u00b0C or higher, estimated from that city's multi-year seasonal pattern; paired with a city/date seasonal mean-maximum estimate. This is a climatological estimate, not a day-specific weather forecast or official heatwave warning.",
+  "limitations": "Uses 2000\u20132025 ERA5-Land reanalysis daily temperatures for eight city grid points. The 2027 values are seasonal climate estimates based on city and calendar season only; they do not predict the actual weather or account for a specific 2027 weather system, year-specific climate anomaly, urban microclimate, humidity, wind, exposure, or local heat-health thresholds. Historical reanalysis is modelled data, not station-verified observations."
+}

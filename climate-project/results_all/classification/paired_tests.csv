@@ -1,0 +1,4 @@
+test,statistic,p_value,mean_diff_LR_minus_RF,n_days
+Paired t-test (daily mean |y - prob|),-7.328053499182427,2.8702574124780988e-11,-0.01617777469770352,122
+Wilcoxon signed-rank (same),1743.0,2.8712456496417996e-07,-0.01617777469770352,122
+McNemar exact (LR right/RF wrong vs reverse),"b=7, c=11",0.480682373046875,,976

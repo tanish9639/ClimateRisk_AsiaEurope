@@ -1,0 +1,4 @@
+model,TN,FP,FN,TP
+Persistence,805,19,16,136
+LogisticRegression,801,23,21,131
+RandomForest,800,24,16,136

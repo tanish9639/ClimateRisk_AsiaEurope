@@ -1,0 +1,52 @@
+{
+  "models": [
+    {
+      "version": "heat-risk-2027-era5-land-v1",
+      "model_type": "daily_2027_climatology",
+      "algorithm": "City-specific seasonal logistic regression + ridge regression",
+      "artifact": "heat-risk-2027-era5-land-v1.joblib",
+      "trained_at": "2026-11-26T13:10:25.754942+00:00",
+      "prediction_horizon_days": 365,
+      "metrics": {
+        "classifier": {
+          "threshold": 30.0,
+          "accuracy_at_0_5": 0.9218,
+          "average_precision": 0.9206,
+          "roc_auc": 0.9736,
+          "brier_score": 0.056,
+          "hot_day_rate": 0.2318
+        },
+        "maximum_temperature_regression": {
+          "mae_c": 2.691,
+          "rmse_c": 3.46,
+          "observed_mean_c": 21.104
+        },
+        "validation_period": [
+          "2021-01-01",
+          "2025-12-31"
+        ],
+        "training_period": [
+          "2000-01-01",
+          "2020-12-31"
+        ],
+        "training_rows": 61368,
+        "validation_rows": 14608,
+        "feature_count": 72
+      },
+      "target_definition": "Daily probability that the local-calendar-date maximum temperature reaches 30\u00b0C or higher, estimated from that city's multi-year seasonal pattern; paired with a city/date seasonal mean-maximum estimate. This is a climatological estimate, not a day-specific weather forecast or official heatwave warning.",
+      "data_coverage": [
+        "2000-01-01",
+        "2025-12-31"
+      ],
+      "source_sha256": "4cfb89abfcbdfaf1e7aa8467b8d7419fbee7dbe4882dcd2e4229dba03991f1f7",
+      "source": "Open-Meteo Historical Weather API, ERA5-Land reanalysis",
+      "source_license": "CC BY 4.0; attribute Open-Meteo and the underlying ERA5-Land/ECMWF data",
+      "training_dataset_reference": "data/raw/era5_land_daily_2000_2025.csv",
+      "training_rows": 75976,
+      "validation_rows": 14608,
+      "forecast_output": "data/processed/forecast_2027.csv",
+      "forecast_rows": 2920,
+      "limitations": "Uses 2000\u20132025 ERA5-Land reanalysis daily temperatures for eight city grid points. The 2027 values are seasonal climate estimates based on city and calendar season only; they do not predict the actual weather or account for a specific 2027 weather system, year-specific climate anomaly, urban microclimate, humidity, wind, exposure, or local heat-health thresholds. Historical reanalysis is modelled data, not station-verified observations."
+    }
+  ]
+}
